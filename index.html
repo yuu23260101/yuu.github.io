@@ -2,73 +2,133 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
 <title>hole</title>
-
 <style>
+:root {
+    color-scheme: dark;
+    --text: #c9c8ca;
+    --text-hover: #ffffff;
+}
+* { box-sizing: border-box; }
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
 }
-
 body {
-    background-image:url("images/top.png");
+    min-height: 100vh;
+    background-color: #0b0b0d;
+    background-image: url("images/top.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    color: white;
-    font-family: sans-serif;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
 }
-
-/* 左下メニュー */
 .menu {
-    position: absolute;
-    left: 50px;
-    bottom: 50px;
+    position: fixed;
+    left: 30px;
+    bottom: 25px;
+    width: 300px;
+    height: 320px;
 }
-
 .site-title {
-    font-size: 48px;
-    margin-bottom: 10px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    margin: 0;
+    line-height: 0;
+    animation: logoFadeIn 1.6s ease-out both;
 }
-
-.site-subtitle {
-    margin-bottom: 40px;
-}
-
-.menu a {
+.site-title img {
     display: block;
-    color: white;
-    text-decoration: none;
-    font-size: 28px;
-    margin-top: 20px;
+    width: 100%;
+    height: auto;
 }
-
-.menu a:hover {
-    opacity: 0.7;
+.nav {
+    position: absolute;
+    left: 74px;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+.nav a {
+    position: relative;
+    display: inline-block;
+    padding: 2px 0 5px;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--text-hover);
+    box-shadow: 0 0 5px rgba(255,255,255,.35);
+    transition: width 0.4s ease;
+}
+.nav a:hover,
+.nav a:focus-visible {
+    color: var(--text-hover);
+}
+.nav a:hover::after,
+.nav a:focus-visible::after {
+    width: 100%;
+}
+.nav a:focus-visible {
+    outline: 1px solid rgba(255,255,255,.55);
+    outline-offset: 5px;
+}
+@keyframes logoFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (max-width: 600px) {
+    body { background-position: 58% center; }
+    .menu {
+        left: 18px;
+        bottom: 22px;
+        width: 245px;
+        height: 265px;
+    }
+    .site-title { width: 215px; }
+    .nav {
+        left: 61px;
+        gap: 10px;
+    }
+    .nav a { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-title { animation: none; }
+    .nav a, .nav a::after { transition: none; }
 }
 </style>
-
 </head>
-
 <body>
-
-<div class="menu">
-
-    <div class="site-title">
-        hole
-    </div>
-
-    <a href="about.html">Profile</a>
-
-    <a href="blog.html">Blog</a>
-
-    <a href="works.html">Works</a>
-
-
-</div>
-
+    <main class="menu" aria-label="Main menu">
+        <h1 class="site-title">
+            <img src="images/logo_hole.png" alt="hole">
+        </h1>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="about.html">Profile</a>
+            <a href="blog.html">Blog</a>
+            <a href="works.html">Works</a>
+        </nav>
+    </main>
 </body>
 </html>
+
